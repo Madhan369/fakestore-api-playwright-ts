@@ -8,7 +8,7 @@ export default defineConfig({
   retries: process.env.CI ? 2 : 0,
   workers: process.env.CI ? 2 : undefined,
   reporter: process.env.CI
-    ? [['dot'], ['github'], ['html', { open: 'never' }]]
+    ? [['dot'], ['github'], ['html', { open: 'never' }], ['allure-playwright']]
     : [['html'], ['list'], ['allure-playwright']],
   use: {
     trace: 'retain-on-failure',
