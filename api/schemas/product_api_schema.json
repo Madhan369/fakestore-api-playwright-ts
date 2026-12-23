@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Product",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "price", "description", "category", "image", "rating"],
+  "properties": {
+    "id": { "type": "integer", "minimum": 1 },
+    "title": { "type": "string", "minLength": 1 },
+    "price": { "type": "number", "minimum": 0 },
+    "description": { "type": "string", "minLength": 1 },
+    "category": { "type": "string", "minLength": 1 },
+    "image": { "type": "string", "format": "uri" },
+    "rating": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rate", "count"],
+      "properties": {
+        "rate": { "type": "number", "minimum": 0, "maximum": 5 },
+        "count": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

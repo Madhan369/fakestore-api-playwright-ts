@@ -1,0 +1,98 @@
+{
+  "invalidLogin": {
+    "username": "invalid_user",
+    "password": "invalid_password"
+  },
+  "category": "electronics",
+  "sortOrders": {
+    "asc": "asc",
+    "desc": "desc"
+  },
+  "product": {
+    "create": {
+      "title": "Wireless Mechanical Keyboard",
+      "price": 89.99,
+      "description": "Compact wireless mechanical keyboard for automated API testing",
+      "image": "https://fakestoreapi.com/img/keyboard.png",
+      "category": "electronics"
+    },
+    "update": {
+      "title": "Wireless Mechanical Keyboard Pro",
+      "price": 109.99,
+      "description": "Updated wireless mechanical keyboard payload for API testing",
+      "image": "https://fakestoreapi.com/img/keyboard-pro.png",
+      "category": "electronics"
+    }
+  },
+  "user": {
+    "create": {
+      "email": "apitest.user@example.com",
+      "username": "apitestuser",
+      "password": "TestPassword123!",
+      "name": {
+        "firstname": "Alex",
+        "lastname": "Tester"
+      },
+      "address": {
+        "city": "Austin",
+        "street": "100 Main Street",
+        "number": 100,
+        "zipcode": "78701",
+        "geolocation": {
+          "lat": "30.2672",
+          "long": "-97.7431"
+        }
+      },
+      "phone": "1-555-010-2000"
+    },
+    "update": {
+      "email": "apitest.updated@example.com",
+      "username": "apitestuser_updated",
+      "password": "UpdatedPassword123!",
+      "name": {
+        "firstname": "Jordan",
+        "lastname": "Verifier"
+      },
+      "address": {
+        "city": "Seattle",
+        "street": "200 Pine Street",
+        "number": 200,
+        "zipcode": "98101",
+        "geolocation": {
+          "lat": "47.6062",
+          "long": "-122.3321"
+        }
+      },
+      "phone": "1-555-010-9999"
+    }
+  },
+  "cart": {
+    "create": {
+      "date": "2020-02-03",
+      "products": [
+        { "productId": 1, "quantity": 2 },
+        { "productId": 2, "quantity": 1 }
+      ]
+    },
+    "update": {
+      "date": "2020-02-04",
+      "products": [
+        { "productId": 1, "quantity": 5 },
+        { "productId": 2, "quantity": 1 }
+      ]
+    }
+  },
+  "negative": {
+    "nonExistentId": 999999,
+    "invalidId": "abc",
+    "zeroLimit": 0,
+    "negativeLimit": -1,
+    "invalidSort": "invalid",
+    "unknownCategory": "nonexistent",
+    "emptyDateRange": {
+      "startDate": "2099-01-01",
+      "endDate": "2099-12-31"
+    },
+    "malformedJson": "{ invalid json"
+  }
+}
