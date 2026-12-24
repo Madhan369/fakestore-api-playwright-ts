@@ -5,6 +5,14 @@ updates:
     schedule:
       interval: 'weekly'
     open-pull-requests-limit: 5
+    ignore:
+      # typescript-eslint supports TypeScript >=4.8.4 <6.1.0 only.
+      # Remove this rule once typescript-eslint supports newer TypeScript versions.
+      - dependency-name: 'typescript'
+        versions: ['>=6.1.0']
+    groups:
+      npm-dependencies:
+        patterns: ['*']
 
   - package-ecosystem: 'github-actions'
     directory: '/'

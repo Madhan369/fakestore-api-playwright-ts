@@ -162,6 +162,19 @@ npm ci
 | `API_SLA_MS`      | Max allowed response time in milliseconds                      | `3000`                     |
 | `ATTACH_EVIDENCE` | Request/response attachment mode (`all` \| `failed` \| `none`) | `all`                      |
 
+### GitHub Secrets (CI)
+
+The login tests need `API_USERNAME` and `API_PASSWORD`. All other variables are already set in the workflow file.
+
+Add both secrets in **two places** under **Settings → Secrets and variables**:
+
+| Secret store   | Path                                          | Used by                                  |
+| -------------- | --------------------------------------------- | ---------------------------------------- |
+| **Actions**    | Settings → Secrets and variables → Actions    | Pushes, manual runs, and scheduled runs  |
+| **Dependabot** | Settings → Secrets and variables → Dependabot | CI on pull requests opened by Dependabot |
+
+> **Why both?** GitHub does not pass Actions secrets to workflows triggered by Dependabot. Without the Dependabot copies, the 2 login tests fail on every Dependabot pull request with `Missing required environment variable: API_USERNAME`, and the other 57 tests still pass.
+
 ---
 
 ## Test Execution Commands
