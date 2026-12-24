@@ -79,6 +79,8 @@ fakestore-api-playwright-ts/
 │   └── screenshots/                  # Report screenshots used in this README
 ├── fixtures/
 │   └── apiFixtures.ts                # Custom fixtures: testData, loginPayload, timing & evidence
+├── scripts/
+│   └── writeAllureMeta.mjs           # Writes Allure environment, categories & executor metadata
 ├── testdata/
 │   └── apiTestData.json              # Deterministic CRUD & negative test data
 ├── tests/
@@ -222,7 +224,7 @@ Full test case documentation is available in [FakeStore_API_Test_Cases.xlsx](Fak
 Every test run automatically produces rich debugging evidence:
 
 - **Playwright HTML Report** (`npm run test:report`) — Pass/fail summary, step timings, and attached JSON evidence.
-- **Allure Report** (`npm run allure:serve`) — Suites, timelines, graphs, retries, and formatted request/response JSON attachments.
+- **Allure Report** (`npm run allure:serve`) — Suites, Behaviors, timelines, graphs, retries, **Environment**, **Categories**, **Executors** metadata (`scripts/writeAllureMeta.mjs`), and formatted request/response JSON attachments.
 - **API Request & Response Evidence** — Automatically captured by `fixtures/apiFixtures.ts` with:
   - Structured `{ request: { method, url, data }, response: { status, durationMs, headers, body } }` JSON.
   - Sensitive fields (`username`, `password`, `token`, `authorization`, `api_key`, `secret`) automatically redacted as `***REDACTED***`.
