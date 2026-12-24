@@ -35,7 +35,7 @@ jobs:
       START_DATE: '2019-12-10'
       END_DATE: '2020-10-10'
       API_SLA_MS: 3000
-      ATTACH_EVIDENCE: failed
+      ATTACH_EVIDENCE: all
 
     steps:
       - name: Checkout repository

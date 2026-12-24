@@ -195,7 +195,7 @@ Every test run automatically produces rich debugging evidence:
   - Structured `{ request: { method, url, data }, response: { status, durationMs, headers, body } }` JSON.
   - Sensitive fields (`password`, `token`, `authorization`, `api_key`, `secret`) automatically redacted as `***REDACTED***`.
   - Only key response headers are kept (allowlist: `content-type`, `content-length`, `date`, `cache-control`, `etag`, `location`, `x-request-id`).
-  - Controlled via `ATTACH_EVIDENCE=all|failed|none` (`failed` in CI, `all` locally).
+  - Controlled via `ATTACH_EVIDENCE=all|failed|none` (defaults to `all` locally and in CI).
 - **Playwright Traces** (`trace: 'retain-on-failure'`) — Saved under `test-results/` and uploaded as a GitHub Actions artifact on failure. Open locally with:
   ```bash
   npx playwright show-trace test-results/<folder>/trace.zip

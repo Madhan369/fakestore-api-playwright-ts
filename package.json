@@ -9,6 +9,7 @@
     "test:regression": "playwright test --project=api --grep @regression",
     "test:e2e": "playwright test --project=api --grep @end-to-end",
     "test:report": "playwright show-report",
+    "allure:clean": "node -e \"const fs = require('fs'); fs.rmSync('allure-results', { recursive: true, force: true }); fs.rmSync('allure-report', { recursive: true, force: true });\"",
     "allure:generate": "allure generate allure-results --clean -o allure-report",
     "allure:open": "allure open allure-report",
     "allure:serve": "allure serve allure-results",
