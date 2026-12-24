@@ -1,6 +1,7 @@
 # FakeStore REST API — Playwright + TypeScript Automation Framework
 
 [![API Tests](https://github.com/Madhan369/fakestore-api-playwright-ts/actions/workflows/api-tests.yml/badge.svg)](https://github.com/Madhan369/fakestore-api-playwright-ts/actions/workflows/api-tests.yml)
+[![Live Allure Report](https://img.shields.io/badge/Allure_Report-Live-brightgreen)](https://madhan369.github.io/fakestore-api-playwright-ts/)
 
 ## Project Overview
 
@@ -71,8 +72,6 @@ fakestore-api-playwright-ts/
 │   └── screenshots/                  # Report screenshots used in this README
 ├── fixtures/
 │   └── apiFixtures.ts                # Custom fixtures: testData, loginPayload, timing & evidence
-├── prompts/
-│   └── fakestore_api_test_prompts.md # Source API test requirements
 ├── testdata/
 │   └── apiTestData.json              # Deterministic CRUD & negative test data
 ├── tests/
