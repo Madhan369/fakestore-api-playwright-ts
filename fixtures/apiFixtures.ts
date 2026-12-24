@@ -1,7 +1,8 @@
 import { test as base, expect, APIRequestContext, APIResponse, TestInfo } from '@playwright/test';
+import { allure } from 'allure-playwright';
 import { ApiTestData } from '../api/types';
 import { DataProvider } from '../utils/dataReader';
-import { getEnv } from '../utils/env';
+import { config, EvidenceMode, getCredentials } from '../utils/config';
 
 interface ApiExchange {
   request: {
@@ -22,7 +23,6 @@ export interface LoginPayload {
   password: string;
 }
 
-type EvidenceMode = 'all' | 'failed' | 'none';
 type HttpMethod = 'get' | 'post' | 'put' | 'patch' | 'delete';
 
 const HTTP_METHODS: ReadonlySet<string> = new Set<HttpMethod>([
@@ -32,7 +32,14 @@ const HTTP_METHODS: ReadonlySet<string> = new Set<HttpMethod>([
   'patch',
   'delete',
 ]);
-const SENSITIVE_KEYS = new Set(['password', 'token', 'authorization', 'api_key', 'secret']);
+const SENSITIVE_KEYS = new Set([
+  'username',
+  'password',
+  'token',
+  'authorization',
+  'api_key',
+  'secret',
+]);
 const USEFUL_HEADERS = new Set([
   'content-type',
   'content-length',
@@ -44,14 +51,6 @@ const USEFUL_HEADERS = new Set([
 ]);
 const lastDurationByTest = new WeakMap<TestInfo, number>();
 
-function getEvidenceMode(): EvidenceMode {
-  const mode = getEnv('ATTACH_EVIDENCE', 'all').toLowerCase();
-  if (mode === 'failed' || mode === 'none') {
-    return mode;
-  }
-  return 'all';
-}
-
 function redactSensitive(value: unknown): unknown {
   if (Array.isArray(value)) {
     return value.map(redactSensitive);
@@ -59,7 +58,9 @@ function redactSensitive(value: unknown): unknown {
   if (value !== null && typeof value === 'object') {
     const output: Record<string, unknown> = {};
     for (const [key, entry] of Object.entries(value as Record<string, unknown>)) {
-      output[key] = SENSITIVE_KEYS.has(key.toLowerCase()) ? '***REDACTED***' : redactSensitive(entry);
+      output[key] = SENSITIVE_KEYS.has(key.toLowerCase())
+        ? '***REDACTED***'
+        : redactSensitive(entry);
     }
     return output;
   }
@@ -105,33 +106,50 @@ export function getLastDurationMs(testInfo: TestInfo): number {
 }
 
 type ApiFixtures = {
+  allureLabels: void;
   testData: ApiTestData;
   loginPayload: LoginPayload;
 };
 
 /**
  * Custom Playwright test fixture providing:
- * 1) Cached, typed `testData`
- * 2) `loginPayload` sourced from `.env` credentials
- * 3) Request timing recorded per test (read via `getLastDurationMs(testInfo)`)
- * 4) Automatic request/response capture attached to Playwright HTML & Allure reports
+ * 1) Automatic Allure labels (`epic`, `feature`, `story`, `severity`, `tms`) for every test
+ * 2) Cached, typed `testData`
+ * 3) `loginPayload` sourced from `.env` credentials
+ * 4) Request timing recorded per test (read via `getLastDurationMs(testInfo)`)
+ * 5) Automatic request/response capture attached to Playwright HTML & Allure reports
  *    controlled by `ATTACH_EVIDENCE` (`all` | `failed` | `none`, default: `all`)
  */
 export const test = base.extend<ApiFixtures>({
+  allureLabels: [
+    // eslint-disable-next-line no-empty-pattern
+    async ({}, use, testInfo) => {
+      for (const { type, description } of testInfo.annotations) {
+        if (!description) continue;
+        if (type === 'epic') await allure.epic(description);
+        else if (type === 'feature') await allure.feature(description);
+        else if (type === 'story') await allure.story(description);
+        else if (type === 'severity') await allure.severity(description);
+        else if (type === 'testcase') await allure.label('tms', description);
+      }
+      await use();
+    },
+    { auto: true },
+  ],
+
+  // eslint-disable-next-line no-empty-pattern
   testData: async ({}, use) => {
     const data = DataProvider.readJson<ApiTestData>('./testdata/apiTestData.json');
     await use(data);
   },
 
+  // eslint-disable-next-line no-empty-pattern
   loginPayload: async ({}, use) => {
-    await use({
-      username: getEnv('API_USERNAME'),
-      password: getEnv('API_PASSWORD'),
-    });
+    await use(getCredentials());
   },
 
   request: async ({ request }, use, testInfo) => {
-    const evidenceMode = getEvidenceMode();
+    const evidenceMode: EvidenceMode = config.attachEvidence;
     const exchanges: ApiExchange[] = [];
 
     const trackedRequest = new Proxy(request, {
@@ -142,7 +160,11 @@ export const test = base.extend<ApiFixtures>({
             options?: Parameters<APIRequestContext['post']>[1]
           ): Promise<APIResponse> => {
             const startTime = Date.now();
-            const response = await (target[prop as HttpMethod] as Function)(url, options);
+            const method = target[prop as HttpMethod] as (
+              requestUrl: string,
+              requestOptions?: Parameters<APIRequestContext['post']>[1]
+            ) => Promise<APIResponse>;
+            const response = await method.call(target, url, options);
             const durationMs = Date.now() - startTime;
             lastDurationByTest.set(testInfo, durationMs);
 

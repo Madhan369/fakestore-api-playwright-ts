@@ -62,7 +62,9 @@ export function assertMatchesSchema(
   isCollection = false
 ): void {
   const itemSchema = DataProvider.readJson<JsonSchema>(schemaPath);
-  const schema: JsonSchema = isCollection ? getCollectionSchema(schemaPath, itemSchema) : itemSchema;
+  const schema: JsonSchema = isCollection
+    ? getCollectionSchema(schemaPath, itemSchema)
+    : itemSchema;
   const result = validateJsonSchema(data, schema);
 
   expect(

@@ -1,0 +1,8 @@
+# Normalize text files to LF so Prettier format:check passes on Windows, macOS, and Linux
+* text=auto eol=lf
+
+# Keep binary files untouched
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.xlsx binary

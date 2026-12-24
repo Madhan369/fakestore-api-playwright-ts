@@ -1,0 +1,10 @@
+node_modules
+playwright-report
+test-results
+allure-results
+allure-report
+docs
+.claude
+prompts
+package-lock.json
+FakeStore_API_Test_Cases.xlsx

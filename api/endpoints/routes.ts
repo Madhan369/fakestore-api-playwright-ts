@@ -34,15 +34,26 @@ export const Routes = {
   DELETE_CART: '/carts/{id}',
 } as const;
 
+type ExtractRouteParams<T extends string> = T extends `${string}{${infer Param}}${infer Rest}`
+  ? Param | ExtractRouteParams<Rest>
+  : never;
+
+type RouteParams<T extends string> = Record<ExtractRouteParams<T>, string | number>;
+
 /**
- * Replaces `{placeholder}` tokens in a route template with provided values.
+ * Replaces `{placeholder}` tokens in a route template with URL-encoded values.
+ * Enforces required parameters at compile time and throws if any `{...}` remains at runtime.
  */
-export function buildRoute(
-  route: string,
-  params: Record<string, string | number>
-): string {
-  return Object.entries(params).reduce(
-    (resolved, [key, value]) => resolved.replace(`{${key}}`, encodeURIComponent(String(value))),
+export function buildRoute<T extends string>(route: T, params: RouteParams<T>): string {
+  const resolved = Object.entries(params).reduce<string>(
+    (current, [key, value]) => current.replace(`{${key}}`, encodeURIComponent(String(value))),
     route
   );
+
+  const unresolved = resolved.match(/\{[^}]+\}/g);
+  if (unresolved) {
+    throw new Error(`Unresolved route placeholder(s) ${unresolved.join(', ')} in "${route}"`);
+  }
+
+  return resolved;
 }

@@ -1,5 +1,5 @@
 import { defineConfig } from '@playwright/test';
-import { getEnv } from './utils/env';
+import { config } from './utils/config';
 
 export default defineConfig({
   testDir: './tests',
@@ -18,7 +18,7 @@ export default defineConfig({
       name: 'api',
       testDir: './tests/api',
       use: {
-        baseURL: getEnv('API_BASE_URL', 'https://fakestoreapi.com'),
+        baseURL: config.baseUrl,
       },
     },
   ],

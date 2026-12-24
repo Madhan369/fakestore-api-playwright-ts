@@ -11,6 +11,7 @@ node_modules/
 /allure-results/
 /allure-report/
 
-# Extra env files (keep .env.example)
+# Environment files (keep .env.example)
 .env
+.env.*
 !.env.example
