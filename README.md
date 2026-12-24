@@ -4,7 +4,7 @@
 [![Live Allure Report](https://img.shields.io/badge/Allure_Report-Live-brightgreen)](https://madhan369.github.io/fakestore-api-playwright-ts/)
 ![Playwright](https://img.shields.io/github/package-json/dependency-version/Madhan369/fakestore-api-playwright-ts/dev/@playwright/test?logo=playwright&label=Playwright)
 ![TypeScript](https://img.shields.io/github/package-json/dependency-version/Madhan369/fakestore-api-playwright-ts/dev/typescript?logo=typescript&logoColor=white&label=TypeScript)
-![Node.js](https://img.shields.io/badge/Node.js-%E2%89%A522-339933?logo=nodedotjs&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-%E2%89%A522.18-339933?logo=nodedotjs&logoColor=white)
 [![ESLint](https://img.shields.io/badge/lint-ESLint-4B32C3?logo=eslint&logoColor=white)](eslint.config.mjs)
 [![code style: prettier](https://img.shields.io/badge/code_style-prettier-ff69b4?logo=prettier&logoColor=white)](https://prettier.io)
 
@@ -28,8 +28,8 @@ Key highlights:
 | Layer              | Tool / Library                                                               |
 | ------------------ | ---------------------------------------------------------------------------- |
 | Test Runner        | `@playwright/test` (`^1.66.1`)                                               |
-| Language           | TypeScript (`strict: true`, `noUncheckedIndexedAccess: true`, `^5.9.3`)      |
-| Runtime            | Node.js `22+` (Java `17+` for Allure HTML generation)                        |
+| Language           | TypeScript (`strict: true`, `noUncheckedIndexedAccess: true`, `^6.0.3`)      |
+| Runtime            | Node.js `22.18+` (Java `17+` for Allure HTML generation)                     |
 | Schema Validation  | `ajv` (`^8.20.0`) + `ajv-formats` (`^3.0.1`)                                 |
 | Reporting          | Playwright HTML, List/Dot/GitHub, `allure-playwright` + `allure-commandline` |
 | CI/CD              | GitHub Actions                                                               |
@@ -116,7 +116,7 @@ fakestore-api-playwright-ts/
 
 ### Prerequisites
 
-- **Node.js** `22+`
+- **Node.js** `22.18+`
 - **npm** `10+`
 - **Java JRE/JDK** `17+` _(required only to generate/open Allure HTML reports locally)_
 - **Git**
